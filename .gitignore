@@ -1,0 +1,4 @@
+.DS_Store
+docs/img/*.tmp
+__pycache__/
+*.pyc
