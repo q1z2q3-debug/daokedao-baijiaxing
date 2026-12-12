@@ -163,14 +163,65 @@ def lesson_html(d):
 </figure>
 
 <footer><span>{BOOK}<img class="sealmark" src="seal.svg" alt="润泽印"></span>
-<span><a href="mulu.html" style="color:#9b2d20">目录</a> <a href="index.html" style="color:#9b2d20">卷首</a> · 一课六姓</span></footer>
+<span><a href="mulu.html" style="color:#9b2d20">目录</a> <a href="suomu.html" style="color:#9b2d20">姓目</a> <a href="index.html" style="color:#9b2d20">卷首</a></span></footer>
 </div>
 {JS}
 </body></html>
 """
 
 
+def counts(lessons):
+    sur = [x[0] for d in lessons for x in d["surnames"]]
+    return len(sur), sum(1 for x in sur if len(x) == 1), sum(1 for x in sur if len(x) > 1)
+
+
+def suomu_html(lessons):
+    import unicodedata
+    rows = []
+    for d in lessons:
+        for i, x in enumerate(d["surnames"]):
+            py = PY.get(x[0], "")
+            key = "".join(c for c in unicodedata.normalize("NFD", py) if c.isalpha()).lower()
+            rows.append((key, x[0], py, d["no"] * 6 - 5 + i, d["no"]))
+    rows.sort()
+    groups = {}
+    for key, hz, py, ordn, no in rows:
+        groups.setdefault(key[:1].upper() or "·", []).append((hz, py, ordn, no))
+    blocks = []
+    for g in sorted(groups):
+        items = "\n".join(
+            f'<a class="sg" href="lesson{no:03d}.html"><b>{hz}</b><i>{py}</i><em>{ordn}</em></a>'
+            for hz, py, ordn, no in groups[g])
+        blocks.append(f'<div class="sgrp"><h2>{g}</h2><div class="sgrid">{items}</div></div>')
+    total, single, comp = counts(lessons)
+    return f"""<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>姓目 · {BOOK}</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="theme.css">{CSS}
+<style>
+.sgrp{{margin:26px 0 6px}}
+.sgrp h2{{font-size:15px;letter-spacing:.18em;color:#9b2d20;border-bottom:1px solid #e0d6c4;padding-bottom:6px}}
+.sgrid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:12px}}
+.sg{{display:block;border:1px solid #e6ddcb;background:#fffdf7;padding:8px 6px;text-align:center;border-radius:3px;text-decoration:none;color:#26221d}}
+.sg b{{display:block;font-family:"RunzeKai","Kaiti SC",KaiTi,serif;font-size:24px;line-height:1.2}}
+.sg i{{display:block;font-style:normal;font-size:11px;color:#6b4b30;font-family:"RunzePinyin","Andika",Georgia,serif}}
+.sg em{{display:block;font-style:normal;font-size:10px;color:#a89c8b;margin-top:3px}}
+</style></head>
+<body><div class="page">
+<div class="top"><span>{BOOK}</span><span>姓目</span></div>
+<h1>姓 目</h1>
+<div class="byline">共 {total} 姓 · 单姓 {single} · 复姓 {comp} · 按拼音排</div>
+<p class="small">点姓入课。数字是通行本位次。</p>
+{"".join(blocks)}
+<footer><span>{BOOK}<img class="sealmark" src="seal.svg" alt="润泽印"></span>
+<span><a href="index.html" style="color:#9b2d20">卷首</a> <a href="mulu.html" style="color:#9b2d20">目录</a></span></footer>
+</div></body></html>
+"""
+
+
 def index_html(lessons):
+    total, single, comp = counts(lessons)
     secs = {}
     for d in lessons:
         secs.setdefault(d["sec"], []).append(d)
@@ -195,21 +246,22 @@ def index_html(lessons):
 <div class="byline">润 泽 说 · 道 可 道 · 蒙 学 读 本</div>
 
 <div class="lead">
-<p>《百家姓》不是按人口排的。它成于北宋初年，开头「赵钱孙李」四姓，正好是国姓、吴越王、王妃、南唐国姓——一句四姓，背后是五代十国刚刚归于一统。全篇五百零四姓，单姓四百四十四、复姓六十；四字一句，读起来像顺口溜，其实是五百零四段搬家史。</p>
-<p>这一卷一课六姓，四卷八十四课：卷一至卷三收单姓，卷四收复姓（两字姓四家一课）。每课六层：原文栏六姓大字带拼音；儿童版说这一课在讲什么、今天做三件、认三个字；家长版六姓逐条——姓从哪来（封国、封邑、官名、王父之字、避讳改姓）、郡望在哪、出过什么人，最后一句「讲给孩子」；书法栏是页内矢量田字格，可打印临写；主图一课一张。</p>
+<p>《百家姓》不是按人口排的。它成于北宋初年，开头「赵钱孙李」四姓，正好是国姓、吴越王、王妃、南唐国姓——一句四姓，背后是五代十国刚刚归于一统。全篇五百零四姓，单姓 {single}、复姓 {comp}；四字一句，读起来像顺口溜，其实是五百零四段搬家史。</p>
+<p>这一卷一课六姓，四卷八十四课：卷一至卷三收单姓，卷四收复姓与余姓（两字姓六家一课）。每课六层：原文栏六姓大字带拼音；儿童版说这一课在讲什么、今天做三件、认三个字；家长版六姓逐条——姓从哪来（封国、封邑、官名、王父之字、避讳改姓）、郡望在哪、出过什么人，最后一句「讲给孩子」；书法栏是页内矢量田字格，可打印临写；主图一课一张。</p>
 </div>
 
-<div class="meta chips"><span class="chip-label">已刊</span><span class="chip on">{len(lessons)} 课 · {len(lessons)*6} 姓</span></div>
+<div class="meta chips"><span class="chip-label">已刊</span><span class="chip on">{len(lessons)} 课 · {total} 姓</span></div>
 {body}
 
 <footer><span>{BOOK}<img class="sealmark" src="seal.svg" alt="润泽印"></span>
-<span>四卷八十四课 · 五百零四姓 · <a href="mulu.html" style="color:#9b2d20">目录</a></span></footer>
+<span>四卷八十四课 · {total} 姓 · <a href="mulu.html" style="color:#9b2d20">目录</a> <a href="suomu.html" style="color:#9b2d20">姓目</a></span></footer>
 </div>
 </body></html>
 """
 
 
 def mulu_html(lessons):
+    total, single, comp = counts(lessons)
     rows = "\n".join(
         f'<tr><td>{d["no"]:03d}</td><td><a href="lesson{d["no"]:03d}.html">{d["title"]}</a></td>'
         f'<td>{d["sec"]}</td><td>{"、".join(x[0] for x in d["surnames"])}</td></tr>'
@@ -223,12 +275,12 @@ def mulu_html(lessons):
 <div class="top"><span>{BOOK}</span><span>目录</span></div>
 <h1>目 录</h1>
 <div class="byline">四卷八十四课 · 五百零四姓</div>
-<p class="small">卷一至卷三单姓四百四十四（前七十四课），卷四复姓六十（七十五至八十四课）。</p>
+<p class="small">共 {total} 姓：单姓 {single}（卷一至卷三，001–068 课）、复姓 {comp}（卷四，069–084 课，两字姓六家一课）。</p>
 <table>
 <thead><tr><th>课</th><th>六姓</th><th>卷</th><th>课内姓氏</th></tr></thead>
 <tbody>{rows}</tbody>
 </table>
-<footer><span>{BOOK}</span><span><a href="index.html" style="color:#9b2d20">卷首</a></span></footer>
+<footer><span>{BOOK}</span><span><a href="index.html" style="color:#9b2d20">卷首</a> <a href="suomu.html" style="color:#9b2d20">姓目</a></span></footer>
 </div></body></html>
 """
 
@@ -241,6 +293,7 @@ def main():
         print("ok", f'{d["no"]:03d}', d["title"])
     open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8").write(index_html(lessons))
     open(os.path.join(DOCS, "mulu.html"), "w", encoding="utf-8").write(mulu_html(lessons))
+    open(os.path.join(DOCS, "suomu.html"), "w", encoding="utf-8").write(suomu_html(lessons))
     miss = [f'{d["no"]:03d}' for d in lessons
             if not os.path.exists(os.path.join(DOCS, "img", f'lesson{d["no"]:03d}.png'))]
     print("index:", len(lessons), "课", "| 缺主图:", "无" if not miss else " ".join(miss))
