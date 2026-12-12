@@ -25,6 +25,15 @@ def probe(path):
     return float(r.stdout.strip())
 
 
+def mean(path):
+    r = subprocess.run(["ffmpeg", "-v", "info", "-i", path, "-af", "volumedetect", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    for line in r.stderr.splitlines():
+        if "mean_volume" in line:
+            return float(line.split("mean_volume:")[1].strip().split()[0])
+    return -99.0
+
+
 def peak(path):
     r = subprocess.run(["ffmpeg", "-v", "info", "-i", path, "-af", "volumedetect", "-f", "null", "-"],
                        capture_output=True, text=True)
@@ -64,17 +73,47 @@ def build(no, bao_url, zw_url):
     lim = os.path.join(WORK, f"{tag}_lim.wav")
     sh("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
        "-ar", "44100", "-ac", "1", raw)
-    sh("ffmpeg", "-v", "error", "-y", "-i", raw, "-af", "alimiter=limit=-1.4dB:level=false", lim)
+    # 电平先统一到 mean −19.8 dB（与样课 025 齐平），再限峰 −1.4 dBFS
+    gain = -19.8 - mean(raw)
+    sh("ffmpeg", "-v", "error", "-y", "-i", raw,
+       "-af", f"volume={gain:.2f}dB,alimiter=limit=-1.4dB:level=false", lim)
     mp3 = os.path.join(OUT, f"lesson{tag}.mp3")
     sh("ffmpeg", "-v", "error", "-y", "-i", lim, "-codec:a", "libmp3lame",
        "-b:a", "96k", "-ar", "44100", "-ac", "1", mp3)
-    print(f"{tag}: {probe(mp3):.2f}s  峰值 {peak(lim)}  {os.path.getsize(mp3)//1024} KB  → {mp3}")
+    print(f"{tag}: {probe(mp3):.2f}s  均值 {mean(lim):.1f} dB  峰值 {peak(lim)}  {os.path.getsize(mp3)//1024} KB")
     return mp3
+
+
+def again(no):
+    """已有 .work 里报题与正文 wav 时，只重做电平/编码（统一响度用）。"""
+    tag = str(no).zfill(3)
+    bao = os.path.join(WORK, f"{tag}_bao.wav")
+    zw = os.path.join(WORK, f"{tag}_zw.wav")
+    if not (os.path.exists(bao) and os.path.exists(zw)):
+        raise SystemExit(f"{tag}: 缺 .work 素材，须带 URL 重新 build")
+    gap = os.path.join(WORK, "gap09.wav")
+    lst = os.path.join(WORK, f"{tag}_list.txt")
+    with open(lst, "w") as f:
+        for p in (bao, gap, zw):
+            f.write("file '%s'\n" % p)
+    raw = os.path.join(WORK, f"{tag}_raw.wav")
+    lim = os.path.join(WORK, f"{tag}_lim.wav")
+    sh("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
+       "-ar", "44100", "-ac", "1", raw)
+    gain = -19.8 - mean(raw)
+    sh("ffmpeg", "-v", "error", "-y", "-i", raw,
+       "-af", f"volume={gain:.2f}dB,alimiter=limit=-1.4dB:level=false", lim)
+    mp3 = os.path.join(OUT, f"lesson{tag}.mp3")
+    sh("ffmpeg", "-v", "error", "-y", "-i", lim, "-codec:a", "libmp3lame",
+       "-b:a", "96k", "-ar", "44100", "-ac", "1", mp3)
+    print(f"{tag}: {probe(mp3):.2f}s  均值 {mean(lim):.1f} dB  峰值 {peak(lim)}  {os.path.getsize(mp3)//1024} KB")
 
 
 if __name__ == "__main__":
     if len(sys.argv) >= 5 and sys.argv[1] == "build":
         build(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif len(sys.argv) == 3 and sys.argv[1] == "again":
+        again(sys.argv[2])
     else:
         print(__doc__)
         sys.exit(1)
