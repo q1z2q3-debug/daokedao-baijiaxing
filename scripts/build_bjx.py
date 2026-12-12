@@ -5,7 +5,7 @@
 产物：docs/lessonNNN.html、docs/index.html、docs/mulu.html。
 体例：一课六姓，六姓一句；原文栏大字带拼音，儿童版／家长版对读，书法栏为页内矢量田字格。
 """
-import os, glob, importlib.util, re, sys
+import base64, os, glob, importlib.util, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bjx_pinyin import PY_MAP as PY
 
@@ -51,6 +51,10 @@ CSS = """
 .shufa-svg{width:100%;height:auto;border:1px solid #e3ddd0;border-radius:4px;display:block;background:#f4ecda}
 .hero{width:100%;height:auto;display:block;border:1px solid #e3ddd0;border-radius:4px;margin:16px 0 6px}
 .audnote{font-size:12.5px;color:#8b8377}
+.audio{margin:16px 0 6px;padding:12px 14px;border:1px solid #e3ddd0;background:#fffdf7;border-radius:4px}
+.audio h3{margin:0 0 2px;font-size:17px;letter-spacing:.08em;color:#3b352d}
+.audio p{margin:2px 0 8px;font-size:12.5px;color:#8b8377}
+.audio audio{width:100%;height:38px}
 </style>
 """
 
@@ -97,6 +101,21 @@ def shufa_svg(d):
     return "\n".join(parts)
 
 
+def audio_block(no):
+    """有跟读音轨则以 base64 内嵌（手机端 Pages 无 Range，外链会点了没反应）。"""
+    p = os.path.join(DOCS, "audio", "lesson%03d.mp3" % no)
+    if not os.path.exists(p):
+        return ""
+    b64 = base64.b64encode(open(p, "rb").read()).decode()
+    kb = os.path.getsize(p) // 1024
+    return f"""<div class="audio">
+<h3>跟读 · 本课六姓</h3>
+<p>报题后一字一顿读六个姓，听一遍、跟一遍（{kb} KB，内嵌，离线可播）</p>
+<audio controls preload="metadata" src="data:audio/mpeg;base64,{b64}"></audio>
+</div>
+"""
+
+
 def lesson_html(d):
     sur = d["surnames"]
     two = " two" if any(len(x[0]) > 1 for x in sur) else ""
@@ -130,6 +149,7 @@ def lesson_html(d):
 {grid}
 </div>
 
+{audio_block(d["no"])}
 {TABS}
 
 <div class="wrap2">

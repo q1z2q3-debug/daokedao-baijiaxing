@@ -2,3 +2,4 @@
 docs/img/*.tmp
 __pycache__/
 *.pyc
+音频/.work/
