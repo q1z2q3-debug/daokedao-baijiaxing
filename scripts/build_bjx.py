@@ -39,6 +39,7 @@ CSS = """
 .surname-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 10px}
 .surname-grid .cell{border:1px solid #e0d6c4;background:#fffdf7;padding:16px 8px 12px;text-align:center;border-radius:3px}
 .surname-grid .py{display:block;margin-bottom:4px;font-size:13px;color:#6b4b30;letter-spacing:.02em;font-family:"RunzePinyin","Andika",Georgia,serif}
+.surname-grid.two .hz{font-size:40px;letter-spacing:.02em}
 .surname-grid .hz{display:block;font-size:62px;line-height:1.1;font-family:"RunzeKai","Kaiti SC",KaiTi,serif;color:#26221d}
 .surname-grid .ord{display:block;margin-top:6px;font-size:11px;color:#9a9082;letter-spacing:.08em}
 .origin{list-style:none;padding:0;margin:10px 0 0}
@@ -98,6 +99,7 @@ def shufa_svg(d):
 
 def lesson_html(d):
     sur = d["surnames"]
+    two = " two" if any(len(x[0]) > 1 for x in sur) else ""
     grid = "\n".join(
         f'<div class="cell"><span class="py">{PY[s]}</span><span class="hz">{s}</span>'
         f'<span class="ord">通行本第 {d["no"]*6-5+i} 位</span></div>'
@@ -124,7 +126,7 @@ def lesson_html(d):
 <div class="tags"><span class="tag">{d["sec"]}</span><span class="tag">六姓</span><span class="tag">十八字</span>
 <span class="tag">通行本第 {d["no"]*6-5}–{d["no"]*6} 位</span></div>
 
-<div class="surname-grid">
+<div class="surname-grid{two}">
 {grid}
 </div>
 
