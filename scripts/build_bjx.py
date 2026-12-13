@@ -33,6 +33,8 @@ def load():
     return out
 
 
+VERSION = open(os.path.join(ROOT, "VERSION")).read().strip() or "1.2.0"
+
 CSS = """
 <style>
 .booktitle{letter-spacing:.2em}
@@ -55,6 +57,10 @@ CSS = """
 .audio h3{margin:0 0 2px;font-size:17px;letter-spacing:.08em;color:#3b352d}
 .audio p{margin:2px 0 8px;font-size:12.5px;color:#8b8377}
 .audio audio{width:100%;height:38px}
+.apk{margin:22px 0 6px;padding:16px 18px;border:1px solid #e0d6c4;background:#fffdf7;border-radius:4px}
+.apk h2{margin:0 0 6px;font-size:19px;letter-spacing:.1em}
+.apk p{margin:0 0 10px;font-size:14px;color:#5d544a;line-height:1.9}
+.apkbtn{display:inline-block;padding:9px 16px;border:1px solid #9b2d20;border-radius:3px;color:#9b2d20;font-size:14px;letter-spacing:.06em}
 </style>
 """
 
@@ -240,6 +246,26 @@ def suomu_html(lessons):
 """
 
 
+def apk_block(ver=None):
+    """首页下载块：docs/dl 下有 apk 才出；包内由 build_apk_assets 剥除。"""
+    d = os.path.join(DOCS, "dl")
+    cands = sorted(glob.glob(os.path.join(d, "daokedao-baijiaxing-v*.apk")))
+    if not cands:
+        return ""
+    p = cands[-1]
+    name = os.path.basename(p)
+    ver = name.split("-v")[-1][:-4]
+    mb = os.path.getsize(p) / 1024 / 1024
+    return f"""<!-- apk-dl:start -->
+<div class="apk">
+<h2>安卓离线包</h2>
+<p>全站离线可读，含八十四课、八十四张主图与八十四条跟读音轨，不联网也放得出声。</p>
+<p><a class="apkbtn" href="dl/{name}">下载 APK · {mb:.0f} MB · v{ver}</a></p>
+</div>
+<!-- apk-dl:end -->
+"""
+
+
 def index_html(lessons):
     total, single, comp = counts(lessons)
     secs = {}
@@ -269,6 +295,8 @@ def index_html(lessons):
 <p>《百家姓》不是按人口排的。它成于北宋初年，开头「赵钱孙李」四姓，正好是国姓、吴越王、王妃、南唐国姓——一句四姓，背后是五代十国刚刚归于一统。全篇五百零四姓，单姓 {single}、复姓 {comp}；四字一句，读起来像顺口溜，其实是五百零四段搬家史。</p>
 <p>这一卷一课六姓，四卷八十四课：卷一至卷三收单姓，卷四收复姓与余姓（两字姓六家一课）。每课六层：原文栏六姓大字带拼音；儿童版说这一课在讲什么、今天做三件、认三个字；家长版六姓逐条——姓从哪来（封国、封邑、官名、王父之字、避讳改姓）、郡望在哪、出过什么人，最后一句「讲给孩子」；书法栏是页内矢量田字格，可打印临写；主图一课一张。</p>
 </div>
+
+{apk_block(VERSION)}
 
 <div class="meta chips"><span class="chip-label">已刊</span><span class="chip on">{len(lessons)} 课 · {total} 姓</span></div>
 {body}

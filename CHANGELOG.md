@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 1.2.1 — 2026-12-13
+
+- **安卓离线包出包**：`dist/daokedao-baijiaxing-v1.2.0.apk`（41 MB），正式签名（证书 `ab46bead…`），v1/v2/v3 全 true，`zipalign -c` 通过，无 `uses-permission`。
+- 启动门三门全过：`launchable-activity = com.runze.daokedaobaijiaxing.MainActivity`；dex 内见 `Lcom/runze/daokedaobaijiaxing/MainActivity;`；dex 字节无 `__PACKAGE__`／`__PAPER__` 残留。
+- 包内 84 课页、84 图、84 音轨、两档字体全在；内部链接 1358 条、断链 **0**；首页下载块已由灌资产剥除（包内 0 处 `apk-dl`）。
+- 首页新增下载块（`apk_block()`，`<!-- apk-dl:start/end -->` 包裹），`docs/dl/SHA256SUMS.txt` 入库。
+
 ## 1.2.0 — 2026-12-13 — 全卷音轨收官
 
 - **077–084 音轨上线**：谷梁晋楚 闫法汝／鄢涂钦段干 百里东郭／南门呼延 归海羊舌 微生／岳帅缑亢 况后／有琴梁丘 左丘东门 西门／商牟佘佴 伯赏／南宫墨哈 谯笪年／爱阳佟第五 言福。

@@ -5,6 +5,7 @@
 - 在线阅读：https://q1z2q3-debug.github.io/daokedao-baijiaxing/
 - 目录：https://q1z2q3-debug.github.io/daokedao-baijiaxing/mulu.html
 - 姓目：https://q1z2q3-debug.github.io/daokedao-baijiaxing/suomu.html
+- 安卓离线包：https://q1z2q3-debug.github.io/daokedao-baijiaxing/dl/daokedao-baijiaxing-v1.2.0.apk
 
 ## 体例
 

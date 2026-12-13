@@ -3,3 +3,9 @@ docs/img/*.tmp
 __pycache__/
 *.pyc
 音频/.work/
+dist/*.apk
+dist/apk-baijiaxing/app/src/main/assets/
+dist/apk-baijiaxing/build/
+dist/apk-baijiaxing/.debug.keystore
+*.idsig
+.chk/
