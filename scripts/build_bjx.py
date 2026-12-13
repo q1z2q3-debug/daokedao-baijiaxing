@@ -57,6 +57,37 @@ CSS = """
 .audio h3{margin:0 0 2px;font-size:17px;letter-spacing:.08em;color:#3b352d}
 .audio p{margin:2px 0 8px;font-size:12.5px;color:#8b8377}
 .audio audio{width:100%;height:38px}
+table.mtab{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 10px}
+table.mtab th{font-weight:400;color:#8b8377;text-align:left;padding:8px 6px;border-bottom:1px solid #d9cdb8;white-space:nowrap;font-size:12.5px;letter-spacing:.08em}
+table.mtab td{padding:10px 6px;border-bottom:1px solid #ece3d4;vertical-align:top}
+table.mtab td.c-no{color:#8b8377;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.mtab td.c-title{width:42%}
+table.mtab td.c-title a{color:#3A342C;text-decoration:none}
+table.mtab td.c-title a:hover,table.mtab td.c-title a:active{color:#9b2d20}
+table.mtab td.c-sec{white-space:nowrap;color:#8b8377;font-size:12.5px}
+table.mtab td.c-sur{color:#5d544a}
+@media(max-width:560px){
+ table.mtab{display:block;font-size:13px}
+ table.mtab thead{display:none}
+ table.mtab tbody,table.mtab tr{display:block;width:100%}
+ table.mtab tr{padding:10px 0 9px;border-bottom:1px solid #ece3d4}
+ table.mtab td{display:block;width:auto;border:0;padding:0 0 3px}
+ table.mtab td.c-no{font-size:11px;letter-spacing:.06em}
+ table.mtab td.c-title{font-size:15.5px;line-height:1.5}
+ table.mtab td.c-sec{font-size:11.5px;margin-bottom:1px}
+ table.mtab td.c-sur{font-size:12.5px;color:#6f6658}
+}
+.qbar{position:sticky;top:0;z-index:9;margin:20px 0 14px;padding:12px 0 10px;background:#F7F4EE;box-shadow:0 12px 12px -12px rgba(58,52,44,.28)}
+.qin{width:100%;box-sizing:border-box;padding:11px 13px;font:15px/1.4 system-ui,-apple-system,"PingFang SC",sans-serif;color:#3A342C;background:#fffdf7;border:1px solid #d9cdb8;border-radius:3px;outline:none}
+.qin:focus{border-color:#9b2d20}
+.qchips{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 0}
+.qchip{padding:5px 11px;font:13px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif;color:#6b6355;background:#fffdf7;border:1px solid #ddd2bf;border-radius:14px;cursor:pointer;text-decoration:none}
+.qchip.on{color:#fff;background:#9b2d20;border-color:#9b2d20}
+.qlink{color:#9b2d20;border-style:dashed}
+.qstat{display:flex;justify-content:space-between;margin:9px 2px 0;font:12.5px/1.6 system-ui,sans-serif;color:#8b8377}
+.qclear{color:#9b2d20;cursor:pointer}
+.empty{display:none;margin:18px 0;padding:14px;border:1px dashed #ddd2bf;border-radius:3px;font-size:13.5px;color:#8b8377;text-align:center}
+mark{background:#f6e3a1;color:inherit;padding:0 1px;border-radius:2px}
 .apk{margin:22px 0 6px;padding:16px 18px;border:1px solid #e0d6c4;background:#fffdf7;border-radius:4px}
 .apk h2{margin:0 0 6px;font-size:19px;letter-spacing:.1em}
 .apk p{margin:0 0 10px;font-size:14px;color:#5d544a;line-height:1.9}
@@ -308,13 +339,100 @@ def index_html(lessons):
 """
 
 
+
+MULU_JS = r"""
+(function(){
+  var q=document.getElementById('q'), cnt=document.getElementById('cnt'),
+      clear=document.getElementById('qclear'), empty=document.getElementById('empty'),
+      tb=document.getElementById('mtb');
+  var rows=[].slice.call(tb.querySelectorAll('tr'));
+  rows.forEach(function(tr){ tr._sur=tr.querySelector('.c-sur'); tr._txt=tr._sur.getAttribute('data-s'); });
+  var kind='', sec='';
+  function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim(); }
+  function esc(s){ var m={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}; return s.replace(/[&<>"']/g,function(c){return m[c];}); }
+  function hl(cell, text, toks){
+    if(!toks.length){ cell.innerHTML=esc(text); return; }
+    var k=[];
+    toks.forEach(function(t){ k.push(t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')); });
+    var re=new RegExp('('+k.join('|')+')','ig');
+    cell.innerHTML=esc(text).replace(re,'<mark>$1</mark>');
+  }
+  function apply(){
+    var raw=q.value.trim(), v=norm(raw);
+    var num=null, m=raw.match(/(\d{1,3})/);
+    if(m) num=parseInt(m[1],10);
+    var toks=v?v.split(' ').filter(Boolean):[];
+    var hit=0;
+    rows.forEach(function(tr){
+      var no=parseInt(tr.getAttribute('data-no'),10);
+      var ok=(!kind||tr.getAttribute('data-kind')===kind)&&(!sec||tr.getAttribute('data-sec').indexOf(sec)===0);
+      if(ok&&toks.length){
+        var hay=[tr.getAttribute('data-py'),norm(tr.getAttribute('data-title')),
+                 norm(tr.getAttribute('data-sec')),norm(tr._txt)].join(' ');
+        ok=toks.every(function(t){
+          var digits=t.replace(/[^0-9]/g,'');
+          if(/^第?\d+课?$/.test(t)) return digits?no===parseInt(digits,10):true;
+          return hay.indexOf(t)>=0;
+        });
+      }
+      tr.style.display=ok?'':'none';
+      if(ok) hit++;
+      hl(tr._sur, tr._txt, ok?toks.filter(function(t){return /[^\d第课]/.test(t);}):[]);
+    });
+    cnt.textContent='命中 '+hit+' 课';
+    empty.style.display=hit?'none':'block';
+  }
+  q.addEventListener('input',apply);
+  clear.addEventListener('click',function(){
+    q.value=''; kind=''; sec='';
+    [].forEach.call(document.querySelectorAll('.qchip'),function(b){ b.classList.remove('on'); });
+    var all=document.querySelector('.qchip[data-kind=""]'); if(all) all.classList.add('on');
+    apply(); q.focus();
+  });
+  [].forEach.call(document.querySelectorAll('.qchip'),function(b){
+    b.addEventListener('click',function(){
+      if(b.dataset.sec){
+        var s=b.dataset.sec; sec=(sec===s)?'':s;
+        [].forEach.call(document.querySelectorAll('.qchip[data-sec]'),function(x){ x.classList.toggle('on', x.dataset.sec===sec); });
+      } else if(b.dataset.kind!==undefined){
+        var k2=b.dataset.kind; kind=(kind===k2)?'':k2;
+        [].forEach.call(document.querySelectorAll('.qchip[data-kind]'),function(x){ x.classList.toggle('on', x.dataset.kind===kind); });
+      }
+      apply();
+    });
+  });
+  q.addEventListener('keydown',function(e){
+    if(e.key!=='Enter') return;
+    var vis=rows.filter(function(tr){return tr.style.display!=='none';});
+    if(vis.length===1){ location.href=vis[0].querySelector('.c-title a').getAttribute('href'); }
+  });
+  apply();
+})();
+"""
+
+
+def _py(s):
+    import unicodedata
+    p = PY.get(s, "")
+    return unicodedata.normalize("NFD", p).encode("ascii", "ignore").decode().lower()
+
+
 def mulu_html(lessons):
     total, single, comp = counts(lessons)
-    rows = "\n".join(
-        f'<tr><td>{d["no"]:03d}</td><td><a href="lesson{d["no"]:03d}.html">{d["title"]}</a></td>'
-        f'<td>{d["sec"]}</td><td>{"、".join(x[0] for x in d["surnames"])}</td></tr>'
-        for d in lessons)
-    return f"""<!doctype html>
+    rows = []
+    for d in lessons:
+        nos = "、".join(x[0] for x in d["surnames"])
+        py = " ".join(_py(x[0]) for x in d["surnames"])
+        kind = "comp" if any(len(x[0]) > 1 for x in d["surnames"]) else "single"
+        rows.append(
+            f'<tr data-no="{d["no"]}" data-kind="{kind}" data-sec="{d["sec"]}" '
+            f'data-title="{d["title"]}" data-py="{py}">'
+            f'<td class="c-no">{d["no"]:03d}</td>'
+            f'<td class="c-title"><a href="lesson{d["no"]:03d}.html">{d["title"]}</a></td>'
+            f'<td class="c-sec">{d["sec"]}</td>'
+            f'<td class="c-sur" data-s="{nos}">{"、".join(x[0] for x in d["surnames"])}</td></tr>')
+    body = "\n".join(rows)
+    head = f"""<!doctype html>
 <html lang="zh-Hans"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>目录 · 润泽说 道可道之百家姓</title>
@@ -324,13 +442,33 @@ def mulu_html(lessons):
 <h1>目 录</h1>
 <div class="byline">四卷八十四课 · 五百零四姓</div>
 <p class="small">共 {total} 姓：单姓 {single}（卷一至卷三，001–068 课）、复姓 {comp}（卷四，069–084 课，两字姓六家一课）。</p>
-<table>
+
+<div class="qbar">
+  <input id="q" type="search" class="qin" placeholder="查姓、课号或卷次：赵 ／ 12 ／ 第12课 ／ zhao ／ 卷四" autocomplete="off" aria-label="查询目录">
+  <div class="qchips">
+    <button class="qchip on" data-kind="">全部</button>
+    <button class="qchip" data-kind="single">单姓</button>
+    <button class="qchip" data-kind="comp">复姓</button>
+    <button class="qchip" data-sec="卷一">卷一</button>
+    <button class="qchip" data-sec="卷二">卷二</button>
+    <button class="qchip" data-sec="卷三">卷三</button>
+    <button class="qchip" data-sec="卷四">卷四</button>
+    <a class="qchip qlink" href="suomu.html">按姓查（姓目）</a>
+  </div>
+  <div class="qstat"><span id="cnt">命中 {len(lessons)} 课</span><span id="qclear" class="qclear">清空</span></div>
+</div>
+
+<table class="mtab">
 <thead><tr><th>课</th><th>六姓</th><th>卷</th><th>课内姓氏</th></tr></thead>
-<tbody>{rows}</tbody>
+<tbody id="mtb">{body}</tbody>
 </table>
+<p id="empty" class="empty">没有对上的课。可只打一个字，或换课号（12 ／ 第12课），也可点上面的卷与单姓／复姓筛选。</p>
 <footer><span>{BOOK}</span><span><a href="index.html" style="color:#9b2d20">卷首</a> <a href="suomu.html" style="color:#9b2d20">姓目</a></span></footer>
-</div></body></html>
+</div>
+<script>{MULU_JS}</script>
+</body></html>
 """
+    return head
 
 
 def main():

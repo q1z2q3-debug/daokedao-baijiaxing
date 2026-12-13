@@ -24,6 +24,37 @@
 .audio h3{margin:0 0 2px;font-size:17px;letter-spacing:.08em;color:#3b352d}
 .audio p{margin:2px 0 8px;font-size:12.5px;color:#8b8377}
 .audio audio{width:100%;height:38px}
+table.mtab{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 10px}
+table.mtab th{font-weight:400;color:#8b8377;text-align:left;padding:8px 6px;border-bottom:1px solid #d9cdb8;white-space:nowrap;font-size:12.5px;letter-spacing:.08em}
+table.mtab td{padding:10px 6px;border-bottom:1px solid #ece3d4;vertical-align:top}
+table.mtab td.c-no{color:#8b8377;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.mtab td.c-title{width:42%}
+table.mtab td.c-title a{color:#3A342C;text-decoration:none}
+table.mtab td.c-title a:hover,table.mtab td.c-title a:active{color:#9b2d20}
+table.mtab td.c-sec{white-space:nowrap;color:#8b8377;font-size:12.5px}
+table.mtab td.c-sur{color:#5d544a}
+@media(max-width:560px){
+ table.mtab{display:block;font-size:13px}
+ table.mtab thead{display:none}
+ table.mtab tbody,table.mtab tr{display:block;width:100%}
+ table.mtab tr{padding:10px 0 9px;border-bottom:1px solid #ece3d4}
+ table.mtab td{display:block;width:auto;border:0;padding:0 0 3px}
+ table.mtab td.c-no{font-size:11px;letter-spacing:.06em}
+ table.mtab td.c-title{font-size:15.5px;line-height:1.5}
+ table.mtab td.c-sec{font-size:11.5px;margin-bottom:1px}
+ table.mtab td.c-sur{font-size:12.5px;color:#6f6658}
+}
+.qbar{position:sticky;top:0;z-index:9;margin:20px 0 14px;padding:12px 0 10px;background:#F7F4EE;box-shadow:0 12px 12px -12px rgba(58,52,44,.28)}
+.qin{width:100%;box-sizing:border-box;padding:11px 13px;font:15px/1.4 system-ui,-apple-system,"PingFang SC",sans-serif;color:#3A342C;background:#fffdf7;border:1px solid #d9cdb8;border-radius:3px;outline:none}
+.qin:focus{border-color:#9b2d20}
+.qchips{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 0}
+.qchip{padding:5px 11px;font:13px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif;color:#6b6355;background:#fffdf7;border:1px solid #ddd2bf;border-radius:14px;cursor:pointer;text-decoration:none}
+.qchip.on{color:#fff;background:#9b2d20;border-color:#9b2d20}
+.qlink{color:#9b2d20;border-style:dashed}
+.qstat{display:flex;justify-content:space-between;margin:9px 2px 0;font:12.5px/1.6 system-ui,sans-serif;color:#8b8377}
+.qclear{color:#9b2d20;cursor:pointer}
+.empty{display:none;margin:18px 0;padding:14px;border:1px dashed #ddd2bf;border-radius:3px;font-size:13.5px;color:#8b8377;text-align:center}
+mark{background:#f6e3a1;color:inherit;padding:0 1px;border-radius:2px}
 .apk{margin:22px 0 6px;padding:16px 18px;border:1px solid #e0d6c4;background:#fffdf7;border-radius:4px}
 .apk h2{margin:0 0 6px;font-size:19px;letter-spacing:.1em}
 .apk p{margin:0 0 10px;font-size:14px;color:#5d544a;line-height:1.9}
@@ -35,92 +66,179 @@
 <h1>目 录</h1>
 <div class="byline">四卷八十四课 · 五百零四姓</div>
 <p class="small">共 504 姓：单姓 444（卷一至卷三，001–068 课）、复姓 60（卷四，069–084 课，两字姓六家一课）。</p>
-<table>
+
+<div class="qbar">
+  <input id="q" type="search" class="qin" placeholder="查姓、课号或卷次：赵 ／ 12 ／ 第12课 ／ zhao ／ 卷四" autocomplete="off" aria-label="查询目录">
+  <div class="qchips">
+    <button class="qchip on" data-kind="">全部</button>
+    <button class="qchip" data-kind="single">单姓</button>
+    <button class="qchip" data-kind="comp">复姓</button>
+    <button class="qchip" data-sec="卷一">卷一</button>
+    <button class="qchip" data-sec="卷二">卷二</button>
+    <button class="qchip" data-sec="卷三">卷三</button>
+    <button class="qchip" data-sec="卷四">卷四</button>
+    <a class="qchip qlink" href="suomu.html">按姓查（姓目）</a>
+  </div>
+  <div class="qstat"><span id="cnt">命中 84 课</span><span id="qclear" class="qclear">清空</span></div>
+</div>
+
+<table class="mtab">
 <thead><tr><th>课</th><th>六姓</th><th>卷</th><th>课内姓氏</th></tr></thead>
-<tbody><tr><td>001</td><td><a href="lesson001.html">赵钱孙李　周吴</a></td><td>卷一 单姓（一）</td><td>赵、钱、孙、李、周、吴</td></tr>
-<tr><td>002</td><td><a href="lesson002.html">郑王冯陈　褚卫</a></td><td>卷一 单姓（一）</td><td>郑、王、冯、陈、褚、卫</td></tr>
-<tr><td>003</td><td><a href="lesson003.html">蒋沈韩杨　朱秦</a></td><td>卷一 单姓（一）</td><td>蒋、沈、韩、杨、朱、秦</td></tr>
-<tr><td>004</td><td><a href="lesson004.html">尤许何吕　施张</a></td><td>卷一 单姓（二）</td><td>尤、许、何、吕、施、张</td></tr>
-<tr><td>005</td><td><a href="lesson005.html">孔曹严华　金魏</a></td><td>卷一 单姓（二）</td><td>孔、曹、严、华、金、魏</td></tr>
-<tr><td>006</td><td><a href="lesson006.html">陶姜戚谢　邹喻</a></td><td>卷一 单姓（二）</td><td>陶、姜、戚、谢、邹、喻</td></tr>
-<tr><td>007</td><td><a href="lesson007.html">柏水窦章　云苏</a></td><td>卷一 单姓（三）</td><td>柏、水、窦、章、云、苏</td></tr>
-<tr><td>008</td><td><a href="lesson008.html">潘葛奚范　彭郎</a></td><td>卷一 单姓（三）</td><td>潘、葛、奚、范、彭、郎</td></tr>
-<tr><td>009</td><td><a href="lesson009.html">鲁韦昌马　苗凤</a></td><td>卷一 单姓（四）</td><td>鲁、韦、昌、马、苗、凤</td></tr>
-<tr><td>010</td><td><a href="lesson010.html">花方俞任　袁柳</a></td><td>卷一 单姓（四）</td><td>花、方、俞、任、袁、柳</td></tr>
-<tr><td>011</td><td><a href="lesson011.html">酆鲍史唐　费廉</a></td><td>卷一 单姓（四）</td><td>酆、鲍、史、唐、费、廉</td></tr>
-<tr><td>012</td><td><a href="lesson012.html">岑薛雷贺　倪汤</a></td><td>卷一 单姓（五）</td><td>岑、薛、雷、贺、倪、汤</td></tr>
-<tr><td>013</td><td><a href="lesson013.html">滕殷罗毕　郝邬</a></td><td>卷一 单姓（五）</td><td>滕、殷、罗、毕、郝、邬</td></tr>
-<tr><td>014</td><td><a href="lesson014.html">安常乐于　时傅</a></td><td>卷一 单姓（五）</td><td>安、常、乐、于、时、傅</td></tr>
-<tr><td>015</td><td><a href="lesson015.html">皮卞齐康　伍余</a></td><td>卷一 单姓（六）</td><td>皮、卞、齐、康、伍、余</td></tr>
-<tr><td>016</td><td><a href="lesson016.html">元卜顾孟　平黄</a></td><td>卷一 单姓（六）</td><td>元、卜、顾、孟、平、黄</td></tr>
-<tr><td>017</td><td><a href="lesson017.html">和穆萧尹　姚邵</a></td><td>卷一 单姓（七）</td><td>和、穆、萧、尹、姚、邵</td></tr>
-<tr><td>018</td><td><a href="lesson018.html">湛汪祁毛　禹狄</a></td><td>卷一 单姓（七）</td><td>湛、汪、祁、毛、禹、狄</td></tr>
-<tr><td>019</td><td><a href="lesson019.html">米贝明臧　计伏</a></td><td>卷一 单姓（七）</td><td>米、贝、明、臧、计、伏</td></tr>
-<tr><td>020</td><td><a href="lesson020.html">成戴谈宋　茅庞</a></td><td>卷一 单姓（八）</td><td>成、戴、谈、宋、茅、庞</td></tr>
-<tr><td>021</td><td><a href="lesson021.html">熊纪舒屈　项祝</a></td><td>卷一 单姓（八）</td><td>熊、纪、舒、屈、项、祝</td></tr>
-<tr><td>022</td><td><a href="lesson022.html">董梁杜阮　蓝闵</a></td><td>卷一 单姓（八）</td><td>董、梁、杜、阮、蓝、闵</td></tr>
-<tr><td>023</td><td><a href="lesson023.html">席季麻强　贾路</a></td><td>卷一 单姓（九）</td><td>席、季、麻、强、贾、路</td></tr>
-<tr><td>024</td><td><a href="lesson024.html">娄危江童　颜郭</a></td><td>卷一 单姓（九）</td><td>娄、危、江、童、颜、郭</td></tr>
-<tr><td>025</td><td><a href="lesson025.html">梅盛林刁　钟徐</a></td><td>卷一 单姓（九）</td><td>梅、盛、林、刁、钟、徐</td></tr>
-<tr><td>026</td><td><a href="lesson026.html">邱骆高夏　蔡田</a></td><td>卷二 单姓（一）</td><td>邱、骆、高、夏、蔡、田</td></tr>
-<tr><td>027</td><td><a href="lesson027.html">樊胡凌霍　虞万</a></td><td>卷二 单姓（一）</td><td>樊、胡、凌、霍、虞、万</td></tr>
-<tr><td>028</td><td><a href="lesson028.html">支柯昝管　卢莫</a></td><td>卷二 单姓（一）</td><td>支、柯、昝、管、卢、莫</td></tr>
-<tr><td>029</td><td><a href="lesson029.html">经房裘缪　干解</a></td><td>卷二 单姓（二）</td><td>经、房、裘、缪、干、解</td></tr>
-<tr><td>030</td><td><a href="lesson030.html">应宗丁宣　贲邓</a></td><td>卷二 单姓（二）</td><td>应、宗、丁、宣、贲、邓</td></tr>
-<tr><td>031</td><td><a href="lesson031.html">郁单杭洪　包诸</a></td><td>卷二 单姓（二）</td><td>郁、单、杭、洪、包、诸</td></tr>
-<tr><td>032</td><td><a href="lesson032.html">左石崔吉　钮龚</a></td><td>卷二 单姓（三）</td><td>左、石、崔、吉、钮、龚</td></tr>
-<tr><td>033</td><td><a href="lesson033.html">程嵇邢滑　裴陆</a></td><td>卷二 单姓（三）</td><td>程、嵇、邢、滑、裴、陆</td></tr>
-<tr><td>034</td><td><a href="lesson034.html">荣翁荀羊　於惠</a></td><td>卷二 单姓（四）</td><td>荣、翁、荀、羊、於、惠</td></tr>
-<tr><td>035</td><td><a href="lesson035.html">甄麴家封　芮羿</a></td><td>卷二 单姓（四）</td><td>甄、麴、家、封、芮、羿</td></tr>
-<tr><td>036</td><td><a href="lesson036.html">储靳汲邴　糜松</a></td><td>卷二 单姓（四）</td><td>储、靳、汲、邴、糜、松</td></tr>
-<tr><td>037</td><td><a href="lesson037.html">井段富巫　乌焦</a></td><td>卷二 单姓（五）</td><td>井、段、富、巫、乌、焦</td></tr>
-<tr><td>038</td><td><a href="lesson038.html">巴弓牧隗　山谷</a></td><td>卷二 单姓（五）</td><td>巴、弓、牧、隗、山、谷</td></tr>
-<tr><td>039</td><td><a href="lesson039.html">车侯宓蓬　全郗</a></td><td>卷二 单姓（五）</td><td>车、侯、宓、蓬、全、郗</td></tr>
-<tr><td>040</td><td><a href="lesson040.html">班仰秋仲　伊宫</a></td><td>卷二 单姓（六）</td><td>班、仰、秋、仲、伊、宫</td></tr>
-<tr><td>041</td><td><a href="lesson041.html">宁仇栾暴　甘钭</a></td><td>卷二 单姓（六）</td><td>宁、仇、栾、暴、甘、钭</td></tr>
-<tr><td>042</td><td><a href="lesson042.html">厉戎祖武　符刘</a></td><td>卷二 单姓（七）</td><td>厉、戎、祖、武、符、刘</td></tr>
-<tr><td>043</td><td><a href="lesson043.html">景詹束龙　叶幸</a></td><td>卷二 单姓（七）</td><td>景、詹、束、龙、叶、幸</td></tr>
-<tr><td>044</td><td><a href="lesson044.html">司韶郜黎　蓟薄</a></td><td>卷二 单姓（七）</td><td>司、韶、郜、黎、蓟、薄</td></tr>
-<tr><td>045</td><td><a href="lesson045.html">印宿白怀　蒲邰</a></td><td>卷二 单姓（八）</td><td>印、宿、白、怀、蒲、邰</td></tr>
-<tr><td>046</td><td><a href="lesson046.html">从鄂索咸　籍赖</a></td><td>卷二 单姓（八）</td><td>从、鄂、索、咸、籍、赖</td></tr>
-<tr><td>047</td><td><a href="lesson047.html">卓蔺屠蒙　池乔</a></td><td>卷二 单姓（八）</td><td>卓、蔺、屠、蒙、池、乔</td></tr>
-<tr><td>048</td><td><a href="lesson048.html">阴鬱胥能　苍双</a></td><td>卷二 单姓（九）</td><td>阴、鬱、胥、能、苍、双</td></tr>
-<tr><td>049</td><td><a href="lesson049.html">闻莘党翟　谭贡</a></td><td>卷二 单姓（九）</td><td>闻、莘、党、翟、谭、贡</td></tr>
-<tr><td>050</td><td><a href="lesson050.html">劳逄姬申　扶堵</a></td><td>卷二 单姓（九）</td><td>劳、逄、姬、申、扶、堵</td></tr>
-<tr><td>051</td><td><a href="lesson051.html">冉宰郦雍　郤璩</a></td><td>卷三 单姓（一）</td><td>冉、宰、郦、雍、郤、璩</td></tr>
-<tr><td>052</td><td><a href="lesson052.html">桑桂濮牛　寿通</a></td><td>卷三 单姓（一）</td><td>桑、桂、濮、牛、寿、通</td></tr>
-<tr><td>053</td><td><a href="lesson053.html">边扈燕冀　郏浦</a></td><td>卷三 单姓（一）</td><td>边、扈、燕、冀、郏、浦</td></tr>
-<tr><td>054</td><td><a href="lesson054.html">尚农温别　庄晏</a></td><td>卷三 单姓（二）</td><td>尚、农、温、别、庄、晏</td></tr>
-<tr><td>055</td><td><a href="lesson055.html">柴瞿阎充　慕连</a></td><td>卷三 单姓（二）</td><td>柴、瞿、阎、充、慕、连</td></tr>
-<tr><td>056</td><td><a href="lesson056.html">茹习宦艾　鱼容</a></td><td>卷三 单姓（三）</td><td>茹、习、宦、艾、鱼、容</td></tr>
-<tr><td>057</td><td><a href="lesson057.html">向古易慎　戈廖</a></td><td>卷三 单姓（三）</td><td>向、古、易、慎、戈、廖</td></tr>
-<tr><td>058</td><td><a href="lesson058.html">庾终暨居　衡步</a></td><td>卷三 单姓（三）</td><td>庾、终、暨、居、衡、步</td></tr>
-<tr><td>059</td><td><a href="lesson059.html">都耿满弘　匡国</a></td><td>卷三 单姓（四）</td><td>都、耿、满、弘、匡、国</td></tr>
-<tr><td>060</td><td><a href="lesson060.html">文寇广禄　阙东</a></td><td>卷三 单姓（四）</td><td>文、寇、广、禄、阙、东</td></tr>
-<tr><td>061</td><td><a href="lesson061.html">欧殳沃利　蔚越</a></td><td>卷三 单姓（四）</td><td>欧、殳、沃、利、蔚、越</td></tr>
-<tr><td>062</td><td><a href="lesson062.html">夔隆师巩　厍聂</a></td><td>卷三 单姓（五）</td><td>夔、隆、师、巩、厍、聂</td></tr>
-<tr><td>063</td><td><a href="lesson063.html">晁勾敖融　冷訾</a></td><td>卷三 单姓（五）</td><td>晁、勾、敖、融、冷、訾</td></tr>
-<tr><td>064</td><td><a href="lesson064.html">辛阚那简　饶空</a></td><td>卷三 单姓（五）</td><td>辛、阚、那、简、饶、空</td></tr>
-<tr><td>065</td><td><a href="lesson065.html">曾毋沙乜　养鞠</a></td><td>卷三 单姓（六）</td><td>曾、毋、沙、乜、养、鞠</td></tr>
-<tr><td>066</td><td><a href="lesson066.html">须丰巢关　蒯相</a></td><td>卷三 单姓（六）</td><td>须、丰、巢、关、蒯、相</td></tr>
-<tr><td>067</td><td><a href="lesson067.html">查后荆红　游竺</a></td><td>卷三 单姓（七）</td><td>查、后、荆、红、游、竺</td></tr>
-<tr><td>068</td><td><a href="lesson068.html">权逯盖益　桓公</a></td><td>卷三 单姓（七）</td><td>权、逯、盖、益、桓、公</td></tr>
-<tr><td>069</td><td><a href="lesson069.html">万俟司马　上官欧阳　夏侯诸葛</a></td><td>卷四 复姓（一）</td><td>万俟、司马、上官、欧阳、夏侯、诸葛</td></tr>
-<tr><td>070</td><td><a href="lesson070.html">闻人东方　赫连皇甫　尉迟公羊</a></td><td>卷四 复姓（一）</td><td>闻人、东方、赫连、皇甫、尉迟、公羊</td></tr>
-<tr><td>071</td><td><a href="lesson071.html">澹台公冶　宗政濮阳　淳于单于</a></td><td>卷四 复姓（二）</td><td>澹台、公冶、宗政、濮阳、淳于、单于</td></tr>
-<tr><td>072</td><td><a href="lesson072.html">太叔申屠　公孙仲孙　轩辕令狐</a></td><td>卷四 复姓（二）</td><td>太叔、申屠、公孙、仲孙、轩辕、令狐</td></tr>
-<tr><td>073</td><td><a href="lesson073.html">钟离宇文　长孙慕容　鲜于闾丘</a></td><td>卷四 复姓（三）</td><td>钟离、宇文、长孙、慕容、鲜于、闾丘</td></tr>
-<tr><td>074</td><td><a href="lesson074.html">司徒司空　丌官司寇　仉督</a></td><td>卷四 复姓（三）</td><td>司徒、司空、丌官、司寇、仉、督</td></tr>
-<tr><td>075</td><td><a href="lesson075.html">子车颛孙　端木巫马　公西漆雕</a></td><td>卷四 复姓（四）</td><td>子车、颛孙、端木、巫马、公西、漆雕</td></tr>
-<tr><td>076</td><td><a href="lesson076.html">乐正壤驷　公良拓跋　夹谷宰父</a></td><td>卷四 复姓（四）</td><td>乐正、壤驷、公良、拓跋、夹谷、宰父</td></tr>
-<tr><td>077</td><td><a href="lesson077.html">谷梁晋楚　闫法汝</a></td><td>卷四 复姓（五）</td><td>谷梁、晋、楚、闫、法、汝</td></tr>
-<tr><td>078</td><td><a href="lesson078.html">鄢涂钦段干　百里东郭</a></td><td>卷四 复姓（五）</td><td>鄢、涂、钦、段干、百里、东郭</td></tr>
-<tr><td>079</td><td><a href="lesson079.html">南门呼延　归海羊舌　微生</a></td><td>卷四 复姓（六）</td><td>南门、呼延、归、海、羊舌、微生</td></tr>
-<tr><td>080</td><td><a href="lesson080.html">岳帅缑亢　况后</a></td><td>卷四 复姓（六）</td><td>岳、帅、缑、亢、况、后</td></tr>
-<tr><td>081</td><td><a href="lesson081.html">有琴梁丘　左丘东门　西门</a></td><td>卷四 复姓（七）</td><td>有、琴、梁丘、左丘、东门、西门</td></tr>
-<tr><td>082</td><td><a href="lesson082.html">商牟佘佴　伯赏</a></td><td>卷四 复姓（七）</td><td>商、牟、佘、佴、伯、赏</td></tr>
-<tr><td>083</td><td><a href="lesson083.html">南宫墨哈　谯笪年</a></td><td>卷四 复姓（八）</td><td>南宫、墨、哈、谯、笪、年</td></tr>
-<tr><td>084</td><td><a href="lesson084.html">爱阳佟第五　言福</a></td><td>卷四 复姓（八）</td><td>爱、阳、佟、第五、言、福</td></tr></tbody>
+<tbody id="mtb"><tr data-no="1" data-kind="single" data-sec="卷一 单姓（一）" data-title="赵钱孙李　周吴" data-py="zhao qian sun li zhou wu"><td class="c-no">001</td><td class="c-title"><a href="lesson001.html">赵钱孙李　周吴</a></td><td class="c-sec">卷一 单姓（一）</td><td class="c-sur" data-s="赵、钱、孙、李、周、吴">赵、钱、孙、李、周、吴</td></tr>
+<tr data-no="2" data-kind="single" data-sec="卷一 单姓（一）" data-title="郑王冯陈　褚卫" data-py="zheng wang feng chen chu wei"><td class="c-no">002</td><td class="c-title"><a href="lesson002.html">郑王冯陈　褚卫</a></td><td class="c-sec">卷一 单姓（一）</td><td class="c-sur" data-s="郑、王、冯、陈、褚、卫">郑、王、冯、陈、褚、卫</td></tr>
+<tr data-no="3" data-kind="single" data-sec="卷一 单姓（一）" data-title="蒋沈韩杨　朱秦" data-py="jiang shen han yang zhu qin"><td class="c-no">003</td><td class="c-title"><a href="lesson003.html">蒋沈韩杨　朱秦</a></td><td class="c-sec">卷一 单姓（一）</td><td class="c-sur" data-s="蒋、沈、韩、杨、朱、秦">蒋、沈、韩、杨、朱、秦</td></tr>
+<tr data-no="4" data-kind="single" data-sec="卷一 单姓（二）" data-title="尤许何吕　施张" data-py="you xu he lu shi zhang"><td class="c-no">004</td><td class="c-title"><a href="lesson004.html">尤许何吕　施张</a></td><td class="c-sec">卷一 单姓（二）</td><td class="c-sur" data-s="尤、许、何、吕、施、张">尤、许、何、吕、施、张</td></tr>
+<tr data-no="5" data-kind="single" data-sec="卷一 单姓（二）" data-title="孔曹严华　金魏" data-py="kong cao yan hua jin wei"><td class="c-no">005</td><td class="c-title"><a href="lesson005.html">孔曹严华　金魏</a></td><td class="c-sec">卷一 单姓（二）</td><td class="c-sur" data-s="孔、曹、严、华、金、魏">孔、曹、严、华、金、魏</td></tr>
+<tr data-no="6" data-kind="single" data-sec="卷一 单姓（二）" data-title="陶姜戚谢　邹喻" data-py="tao jiang qi xie zou yu"><td class="c-no">006</td><td class="c-title"><a href="lesson006.html">陶姜戚谢　邹喻</a></td><td class="c-sec">卷一 单姓（二）</td><td class="c-sur" data-s="陶、姜、戚、谢、邹、喻">陶、姜、戚、谢、邹、喻</td></tr>
+<tr data-no="7" data-kind="single" data-sec="卷一 单姓（三）" data-title="柏水窦章　云苏" data-py="bai shui dou zhang yun su"><td class="c-no">007</td><td class="c-title"><a href="lesson007.html">柏水窦章　云苏</a></td><td class="c-sec">卷一 单姓（三）</td><td class="c-sur" data-s="柏、水、窦、章、云、苏">柏、水、窦、章、云、苏</td></tr>
+<tr data-no="8" data-kind="single" data-sec="卷一 单姓（三）" data-title="潘葛奚范　彭郎" data-py="pan ge xi fan peng lang"><td class="c-no">008</td><td class="c-title"><a href="lesson008.html">潘葛奚范　彭郎</a></td><td class="c-sec">卷一 单姓（三）</td><td class="c-sur" data-s="潘、葛、奚、范、彭、郎">潘、葛、奚、范、彭、郎</td></tr>
+<tr data-no="9" data-kind="single" data-sec="卷一 单姓（四）" data-title="鲁韦昌马　苗凤" data-py="lu wei chang ma miao feng"><td class="c-no">009</td><td class="c-title"><a href="lesson009.html">鲁韦昌马　苗凤</a></td><td class="c-sec">卷一 单姓（四）</td><td class="c-sur" data-s="鲁、韦、昌、马、苗、凤">鲁、韦、昌、马、苗、凤</td></tr>
+<tr data-no="10" data-kind="single" data-sec="卷一 单姓（四）" data-title="花方俞任　袁柳" data-py="hua fang yu ren yuan liu"><td class="c-no">010</td><td class="c-title"><a href="lesson010.html">花方俞任　袁柳</a></td><td class="c-sec">卷一 单姓（四）</td><td class="c-sur" data-s="花、方、俞、任、袁、柳">花、方、俞、任、袁、柳</td></tr>
+<tr data-no="11" data-kind="single" data-sec="卷一 单姓（四）" data-title="酆鲍史唐　费廉" data-py="feng bao shi tang fei lian"><td class="c-no">011</td><td class="c-title"><a href="lesson011.html">酆鲍史唐　费廉</a></td><td class="c-sec">卷一 单姓（四）</td><td class="c-sur" data-s="酆、鲍、史、唐、费、廉">酆、鲍、史、唐、费、廉</td></tr>
+<tr data-no="12" data-kind="single" data-sec="卷一 单姓（五）" data-title="岑薛雷贺　倪汤" data-py="cen xue lei he ni tang"><td class="c-no">012</td><td class="c-title"><a href="lesson012.html">岑薛雷贺　倪汤</a></td><td class="c-sec">卷一 单姓（五）</td><td class="c-sur" data-s="岑、薛、雷、贺、倪、汤">岑、薛、雷、贺、倪、汤</td></tr>
+<tr data-no="13" data-kind="single" data-sec="卷一 单姓（五）" data-title="滕殷罗毕　郝邬" data-py="teng yin luo bi hao wu"><td class="c-no">013</td><td class="c-title"><a href="lesson013.html">滕殷罗毕　郝邬</a></td><td class="c-sec">卷一 单姓（五）</td><td class="c-sur" data-s="滕、殷、罗、毕、郝、邬">滕、殷、罗、毕、郝、邬</td></tr>
+<tr data-no="14" data-kind="single" data-sec="卷一 单姓（五）" data-title="安常乐于　时傅" data-py="an chang yue yu shi fu"><td class="c-no">014</td><td class="c-title"><a href="lesson014.html">安常乐于　时傅</a></td><td class="c-sec">卷一 单姓（五）</td><td class="c-sur" data-s="安、常、乐、于、时、傅">安、常、乐、于、时、傅</td></tr>
+<tr data-no="15" data-kind="single" data-sec="卷一 单姓（六）" data-title="皮卞齐康　伍余" data-py="pi bian qi kang wu yu"><td class="c-no">015</td><td class="c-title"><a href="lesson015.html">皮卞齐康　伍余</a></td><td class="c-sec">卷一 单姓（六）</td><td class="c-sur" data-s="皮、卞、齐、康、伍、余">皮、卞、齐、康、伍、余</td></tr>
+<tr data-no="16" data-kind="single" data-sec="卷一 单姓（六）" data-title="元卜顾孟　平黄" data-py="yuan bu gu meng ping huang"><td class="c-no">016</td><td class="c-title"><a href="lesson016.html">元卜顾孟　平黄</a></td><td class="c-sec">卷一 单姓（六）</td><td class="c-sur" data-s="元、卜、顾、孟、平、黄">元、卜、顾、孟、平、黄</td></tr>
+<tr data-no="17" data-kind="single" data-sec="卷一 单姓（七）" data-title="和穆萧尹　姚邵" data-py="he mu xiao yin yao shao"><td class="c-no">017</td><td class="c-title"><a href="lesson017.html">和穆萧尹　姚邵</a></td><td class="c-sec">卷一 单姓（七）</td><td class="c-sur" data-s="和、穆、萧、尹、姚、邵">和、穆、萧、尹、姚、邵</td></tr>
+<tr data-no="18" data-kind="single" data-sec="卷一 单姓（七）" data-title="湛汪祁毛　禹狄" data-py="zhan wang qi mao yu di"><td class="c-no">018</td><td class="c-title"><a href="lesson018.html">湛汪祁毛　禹狄</a></td><td class="c-sec">卷一 单姓（七）</td><td class="c-sur" data-s="湛、汪、祁、毛、禹、狄">湛、汪、祁、毛、禹、狄</td></tr>
+<tr data-no="19" data-kind="single" data-sec="卷一 单姓（七）" data-title="米贝明臧　计伏" data-py="mi bei ming zang ji fu"><td class="c-no">019</td><td class="c-title"><a href="lesson019.html">米贝明臧　计伏</a></td><td class="c-sec">卷一 单姓（七）</td><td class="c-sur" data-s="米、贝、明、臧、计、伏">米、贝、明、臧、计、伏</td></tr>
+<tr data-no="20" data-kind="single" data-sec="卷一 单姓（八）" data-title="成戴谈宋　茅庞" data-py="cheng dai tan song mao pang"><td class="c-no">020</td><td class="c-title"><a href="lesson020.html">成戴谈宋　茅庞</a></td><td class="c-sec">卷一 单姓（八）</td><td class="c-sur" data-s="成、戴、谈、宋、茅、庞">成、戴、谈、宋、茅、庞</td></tr>
+<tr data-no="21" data-kind="single" data-sec="卷一 单姓（八）" data-title="熊纪舒屈　项祝" data-py="xiong ji shu qu xiang zhu"><td class="c-no">021</td><td class="c-title"><a href="lesson021.html">熊纪舒屈　项祝</a></td><td class="c-sec">卷一 单姓（八）</td><td class="c-sur" data-s="熊、纪、舒、屈、项、祝">熊、纪、舒、屈、项、祝</td></tr>
+<tr data-no="22" data-kind="single" data-sec="卷一 单姓（八）" data-title="董梁杜阮　蓝闵" data-py="dong liang du ruan lan min"><td class="c-no">022</td><td class="c-title"><a href="lesson022.html">董梁杜阮　蓝闵</a></td><td class="c-sec">卷一 单姓（八）</td><td class="c-sur" data-s="董、梁、杜、阮、蓝、闵">董、梁、杜、阮、蓝、闵</td></tr>
+<tr data-no="23" data-kind="single" data-sec="卷一 单姓（九）" data-title="席季麻强　贾路" data-py="xi ji ma qiang jia lu"><td class="c-no">023</td><td class="c-title"><a href="lesson023.html">席季麻强　贾路</a></td><td class="c-sec">卷一 单姓（九）</td><td class="c-sur" data-s="席、季、麻、强、贾、路">席、季、麻、强、贾、路</td></tr>
+<tr data-no="24" data-kind="single" data-sec="卷一 单姓（九）" data-title="娄危江童　颜郭" data-py="lou wei jiang tong yan guo"><td class="c-no">024</td><td class="c-title"><a href="lesson024.html">娄危江童　颜郭</a></td><td class="c-sec">卷一 单姓（九）</td><td class="c-sur" data-s="娄、危、江、童、颜、郭">娄、危、江、童、颜、郭</td></tr>
+<tr data-no="25" data-kind="single" data-sec="卷一 单姓（九）" data-title="梅盛林刁　钟徐" data-py="mei sheng lin diao zhong xu"><td class="c-no">025</td><td class="c-title"><a href="lesson025.html">梅盛林刁　钟徐</a></td><td class="c-sec">卷一 单姓（九）</td><td class="c-sur" data-s="梅、盛、林、刁、钟、徐">梅、盛、林、刁、钟、徐</td></tr>
+<tr data-no="26" data-kind="single" data-sec="卷二 单姓（一）" data-title="邱骆高夏　蔡田" data-py="qiu luo gao xia cai tian"><td class="c-no">026</td><td class="c-title"><a href="lesson026.html">邱骆高夏　蔡田</a></td><td class="c-sec">卷二 单姓（一）</td><td class="c-sur" data-s="邱、骆、高、夏、蔡、田">邱、骆、高、夏、蔡、田</td></tr>
+<tr data-no="27" data-kind="single" data-sec="卷二 单姓（一）" data-title="樊胡凌霍　虞万" data-py="fan hu ling huo yu wan"><td class="c-no">027</td><td class="c-title"><a href="lesson027.html">樊胡凌霍　虞万</a></td><td class="c-sec">卷二 单姓（一）</td><td class="c-sur" data-s="樊、胡、凌、霍、虞、万">樊、胡、凌、霍、虞、万</td></tr>
+<tr data-no="28" data-kind="single" data-sec="卷二 单姓（一）" data-title="支柯昝管　卢莫" data-py="zhi ke zan guan lu mo"><td class="c-no">028</td><td class="c-title"><a href="lesson028.html">支柯昝管　卢莫</a></td><td class="c-sec">卷二 单姓（一）</td><td class="c-sur" data-s="支、柯、昝、管、卢、莫">支、柯、昝、管、卢、莫</td></tr>
+<tr data-no="29" data-kind="single" data-sec="卷二 单姓（二）" data-title="经房裘缪　干解" data-py="jing fang qiu miao gan xie"><td class="c-no">029</td><td class="c-title"><a href="lesson029.html">经房裘缪　干解</a></td><td class="c-sec">卷二 单姓（二）</td><td class="c-sur" data-s="经、房、裘、缪、干、解">经、房、裘、缪、干、解</td></tr>
+<tr data-no="30" data-kind="single" data-sec="卷二 单姓（二）" data-title="应宗丁宣　贲邓" data-py="ying zong ding xuan ben deng"><td class="c-no">030</td><td class="c-title"><a href="lesson030.html">应宗丁宣　贲邓</a></td><td class="c-sec">卷二 单姓（二）</td><td class="c-sur" data-s="应、宗、丁、宣、贲、邓">应、宗、丁、宣、贲、邓</td></tr>
+<tr data-no="31" data-kind="single" data-sec="卷二 单姓（二）" data-title="郁单杭洪　包诸" data-py="yu shan hang hong bao zhu"><td class="c-no">031</td><td class="c-title"><a href="lesson031.html">郁单杭洪　包诸</a></td><td class="c-sec">卷二 单姓（二）</td><td class="c-sur" data-s="郁、单、杭、洪、包、诸">郁、单、杭、洪、包、诸</td></tr>
+<tr data-no="32" data-kind="single" data-sec="卷二 单姓（三）" data-title="左石崔吉　钮龚" data-py="zuo shi cui ji niu gong"><td class="c-no">032</td><td class="c-title"><a href="lesson032.html">左石崔吉　钮龚</a></td><td class="c-sec">卷二 单姓（三）</td><td class="c-sur" data-s="左、石、崔、吉、钮、龚">左、石、崔、吉、钮、龚</td></tr>
+<tr data-no="33" data-kind="single" data-sec="卷二 单姓（三）" data-title="程嵇邢滑　裴陆" data-py="cheng ji xing hua pei lu"><td class="c-no">033</td><td class="c-title"><a href="lesson033.html">程嵇邢滑　裴陆</a></td><td class="c-sec">卷二 单姓（三）</td><td class="c-sur" data-s="程、嵇、邢、滑、裴、陆">程、嵇、邢、滑、裴、陆</td></tr>
+<tr data-no="34" data-kind="single" data-sec="卷二 单姓（四）" data-title="荣翁荀羊　於惠" data-py="rong weng xun yang yu hui"><td class="c-no">034</td><td class="c-title"><a href="lesson034.html">荣翁荀羊　於惠</a></td><td class="c-sec">卷二 单姓（四）</td><td class="c-sur" data-s="荣、翁、荀、羊、於、惠">荣、翁、荀、羊、於、惠</td></tr>
+<tr data-no="35" data-kind="single" data-sec="卷二 单姓（四）" data-title="甄麴家封　芮羿" data-py="zhen qu jia feng rui yi"><td class="c-no">035</td><td class="c-title"><a href="lesson035.html">甄麴家封　芮羿</a></td><td class="c-sec">卷二 单姓（四）</td><td class="c-sur" data-s="甄、麴、家、封、芮、羿">甄、麴、家、封、芮、羿</td></tr>
+<tr data-no="36" data-kind="single" data-sec="卷二 单姓（四）" data-title="储靳汲邴　糜松" data-py="chu jin ji bing mi song"><td class="c-no">036</td><td class="c-title"><a href="lesson036.html">储靳汲邴　糜松</a></td><td class="c-sec">卷二 单姓（四）</td><td class="c-sur" data-s="储、靳、汲、邴、糜、松">储、靳、汲、邴、糜、松</td></tr>
+<tr data-no="37" data-kind="single" data-sec="卷二 单姓（五）" data-title="井段富巫　乌焦" data-py="jing duan fu wu wu jiao"><td class="c-no">037</td><td class="c-title"><a href="lesson037.html">井段富巫　乌焦</a></td><td class="c-sec">卷二 单姓（五）</td><td class="c-sur" data-s="井、段、富、巫、乌、焦">井、段、富、巫、乌、焦</td></tr>
+<tr data-no="38" data-kind="single" data-sec="卷二 单姓（五）" data-title="巴弓牧隗　山谷" data-py="ba gong mu wei shan gu"><td class="c-no">038</td><td class="c-title"><a href="lesson038.html">巴弓牧隗　山谷</a></td><td class="c-sec">卷二 单姓（五）</td><td class="c-sur" data-s="巴、弓、牧、隗、山、谷">巴、弓、牧、隗、山、谷</td></tr>
+<tr data-no="39" data-kind="single" data-sec="卷二 单姓（五）" data-title="车侯宓蓬　全郗" data-py="che hou mi peng quan xi"><td class="c-no">039</td><td class="c-title"><a href="lesson039.html">车侯宓蓬　全郗</a></td><td class="c-sec">卷二 单姓（五）</td><td class="c-sur" data-s="车、侯、宓、蓬、全、郗">车、侯、宓、蓬、全、郗</td></tr>
+<tr data-no="40" data-kind="single" data-sec="卷二 单姓（六）" data-title="班仰秋仲　伊宫" data-py="ban yang qiu zhong yi gong"><td class="c-no">040</td><td class="c-title"><a href="lesson040.html">班仰秋仲　伊宫</a></td><td class="c-sec">卷二 单姓（六）</td><td class="c-sur" data-s="班、仰、秋、仲、伊、宫">班、仰、秋、仲、伊、宫</td></tr>
+<tr data-no="41" data-kind="single" data-sec="卷二 单姓（六）" data-title="宁仇栾暴　甘钭" data-py="ning qiu luan bao gan tou"><td class="c-no">041</td><td class="c-title"><a href="lesson041.html">宁仇栾暴　甘钭</a></td><td class="c-sec">卷二 单姓（六）</td><td class="c-sur" data-s="宁、仇、栾、暴、甘、钭">宁、仇、栾、暴、甘、钭</td></tr>
+<tr data-no="42" data-kind="single" data-sec="卷二 单姓（七）" data-title="厉戎祖武　符刘" data-py="li rong zu wu fu liu"><td class="c-no">042</td><td class="c-title"><a href="lesson042.html">厉戎祖武　符刘</a></td><td class="c-sec">卷二 单姓（七）</td><td class="c-sur" data-s="厉、戎、祖、武、符、刘">厉、戎、祖、武、符、刘</td></tr>
+<tr data-no="43" data-kind="single" data-sec="卷二 单姓（七）" data-title="景詹束龙　叶幸" data-py="jing zhan shu long ye xing"><td class="c-no">043</td><td class="c-title"><a href="lesson043.html">景詹束龙　叶幸</a></td><td class="c-sec">卷二 单姓（七）</td><td class="c-sur" data-s="景、詹、束、龙、叶、幸">景、詹、束、龙、叶、幸</td></tr>
+<tr data-no="44" data-kind="single" data-sec="卷二 单姓（七）" data-title="司韶郜黎　蓟薄" data-py="si shao gao li ji bo"><td class="c-no">044</td><td class="c-title"><a href="lesson044.html">司韶郜黎　蓟薄</a></td><td class="c-sec">卷二 单姓（七）</td><td class="c-sur" data-s="司、韶、郜、黎、蓟、薄">司、韶、郜、黎、蓟、薄</td></tr>
+<tr data-no="45" data-kind="single" data-sec="卷二 单姓（八）" data-title="印宿白怀　蒲邰" data-py="yin su bai huai pu tai"><td class="c-no">045</td><td class="c-title"><a href="lesson045.html">印宿白怀　蒲邰</a></td><td class="c-sec">卷二 单姓（八）</td><td class="c-sur" data-s="印、宿、白、怀、蒲、邰">印、宿、白、怀、蒲、邰</td></tr>
+<tr data-no="46" data-kind="single" data-sec="卷二 单姓（八）" data-title="从鄂索咸　籍赖" data-py="cong e suo xian ji lai"><td class="c-no">046</td><td class="c-title"><a href="lesson046.html">从鄂索咸　籍赖</a></td><td class="c-sec">卷二 单姓（八）</td><td class="c-sur" data-s="从、鄂、索、咸、籍、赖">从、鄂、索、咸、籍、赖</td></tr>
+<tr data-no="47" data-kind="single" data-sec="卷二 单姓（八）" data-title="卓蔺屠蒙　池乔" data-py="zhuo lin tu meng chi qiao"><td class="c-no">047</td><td class="c-title"><a href="lesson047.html">卓蔺屠蒙　池乔</a></td><td class="c-sec">卷二 单姓（八）</td><td class="c-sur" data-s="卓、蔺、屠、蒙、池、乔">卓、蔺、屠、蒙、池、乔</td></tr>
+<tr data-no="48" data-kind="single" data-sec="卷二 单姓（九）" data-title="阴鬱胥能　苍双" data-py="yin yu xu neng cang shuang"><td class="c-no">048</td><td class="c-title"><a href="lesson048.html">阴鬱胥能　苍双</a></td><td class="c-sec">卷二 单姓（九）</td><td class="c-sur" data-s="阴、鬱、胥、能、苍、双">阴、鬱、胥、能、苍、双</td></tr>
+<tr data-no="49" data-kind="single" data-sec="卷二 单姓（九）" data-title="闻莘党翟　谭贡" data-py="wen shen dang zhai tan gong"><td class="c-no">049</td><td class="c-title"><a href="lesson049.html">闻莘党翟　谭贡</a></td><td class="c-sec">卷二 单姓（九）</td><td class="c-sur" data-s="闻、莘、党、翟、谭、贡">闻、莘、党、翟、谭、贡</td></tr>
+<tr data-no="50" data-kind="single" data-sec="卷二 单姓（九）" data-title="劳逄姬申　扶堵" data-py="lao pang ji shen fu du"><td class="c-no">050</td><td class="c-title"><a href="lesson050.html">劳逄姬申　扶堵</a></td><td class="c-sec">卷二 单姓（九）</td><td class="c-sur" data-s="劳、逄、姬、申、扶、堵">劳、逄、姬、申、扶、堵</td></tr>
+<tr data-no="51" data-kind="single" data-sec="卷三 单姓（一）" data-title="冉宰郦雍　郤璩" data-py="ran zai li yong xi qu"><td class="c-no">051</td><td class="c-title"><a href="lesson051.html">冉宰郦雍　郤璩</a></td><td class="c-sec">卷三 单姓（一）</td><td class="c-sur" data-s="冉、宰、郦、雍、郤、璩">冉、宰、郦、雍、郤、璩</td></tr>
+<tr data-no="52" data-kind="single" data-sec="卷三 单姓（一）" data-title="桑桂濮牛　寿通" data-py="sang gui pu niu shou tong"><td class="c-no">052</td><td class="c-title"><a href="lesson052.html">桑桂濮牛　寿通</a></td><td class="c-sec">卷三 单姓（一）</td><td class="c-sur" data-s="桑、桂、濮、牛、寿、通">桑、桂、濮、牛、寿、通</td></tr>
+<tr data-no="53" data-kind="single" data-sec="卷三 单姓（一）" data-title="边扈燕冀　郏浦" data-py="bian hu yan ji jia pu"><td class="c-no">053</td><td class="c-title"><a href="lesson053.html">边扈燕冀　郏浦</a></td><td class="c-sec">卷三 单姓（一）</td><td class="c-sur" data-s="边、扈、燕、冀、郏、浦">边、扈、燕、冀、郏、浦</td></tr>
+<tr data-no="54" data-kind="single" data-sec="卷三 单姓（二）" data-title="尚农温别　庄晏" data-py="shang nong wen bie zhuang yan"><td class="c-no">054</td><td class="c-title"><a href="lesson054.html">尚农温别　庄晏</a></td><td class="c-sec">卷三 单姓（二）</td><td class="c-sur" data-s="尚、农、温、别、庄、晏">尚、农、温、别、庄、晏</td></tr>
+<tr data-no="55" data-kind="single" data-sec="卷三 单姓（二）" data-title="柴瞿阎充　慕连" data-py="chai qu yan chong mu lian"><td class="c-no">055</td><td class="c-title"><a href="lesson055.html">柴瞿阎充　慕连</a></td><td class="c-sec">卷三 单姓（二）</td><td class="c-sur" data-s="柴、瞿、阎、充、慕、连">柴、瞿、阎、充、慕、连</td></tr>
+<tr data-no="56" data-kind="single" data-sec="卷三 单姓（三）" data-title="茹习宦艾　鱼容" data-py="ru xi huan ai yu rong"><td class="c-no">056</td><td class="c-title"><a href="lesson056.html">茹习宦艾　鱼容</a></td><td class="c-sec">卷三 单姓（三）</td><td class="c-sur" data-s="茹、习、宦、艾、鱼、容">茹、习、宦、艾、鱼、容</td></tr>
+<tr data-no="57" data-kind="single" data-sec="卷三 单姓（三）" data-title="向古易慎　戈廖" data-py="xiang gu yi shen ge liao"><td class="c-no">057</td><td class="c-title"><a href="lesson057.html">向古易慎　戈廖</a></td><td class="c-sec">卷三 单姓（三）</td><td class="c-sur" data-s="向、古、易、慎、戈、廖">向、古、易、慎、戈、廖</td></tr>
+<tr data-no="58" data-kind="single" data-sec="卷三 单姓（三）" data-title="庾终暨居　衡步" data-py="yu zhong ji ju heng bu"><td class="c-no">058</td><td class="c-title"><a href="lesson058.html">庾终暨居　衡步</a></td><td class="c-sec">卷三 单姓（三）</td><td class="c-sur" data-s="庾、终、暨、居、衡、步">庾、终、暨、居、衡、步</td></tr>
+<tr data-no="59" data-kind="single" data-sec="卷三 单姓（四）" data-title="都耿满弘　匡国" data-py="du geng man hong kuang guo"><td class="c-no">059</td><td class="c-title"><a href="lesson059.html">都耿满弘　匡国</a></td><td class="c-sec">卷三 单姓（四）</td><td class="c-sur" data-s="都、耿、满、弘、匡、国">都、耿、满、弘、匡、国</td></tr>
+<tr data-no="60" data-kind="single" data-sec="卷三 单姓（四）" data-title="文寇广禄　阙东" data-py="wen kou guang lu que dong"><td class="c-no">060</td><td class="c-title"><a href="lesson060.html">文寇广禄　阙东</a></td><td class="c-sec">卷三 单姓（四）</td><td class="c-sur" data-s="文、寇、广、禄、阙、东">文、寇、广、禄、阙、东</td></tr>
+<tr data-no="61" data-kind="single" data-sec="卷三 单姓（四）" data-title="欧殳沃利　蔚越" data-py="ou shu wo li wei yue"><td class="c-no">061</td><td class="c-title"><a href="lesson061.html">欧殳沃利　蔚越</a></td><td class="c-sec">卷三 单姓（四）</td><td class="c-sur" data-s="欧、殳、沃、利、蔚、越">欧、殳、沃、利、蔚、越</td></tr>
+<tr data-no="62" data-kind="single" data-sec="卷三 单姓（五）" data-title="夔隆师巩　厍聂" data-py="kui long shi gong she nie"><td class="c-no">062</td><td class="c-title"><a href="lesson062.html">夔隆师巩　厍聂</a></td><td class="c-sec">卷三 单姓（五）</td><td class="c-sur" data-s="夔、隆、师、巩、厍、聂">夔、隆、师、巩、厍、聂</td></tr>
+<tr data-no="63" data-kind="single" data-sec="卷三 单姓（五）" data-title="晁勾敖融　冷訾" data-py="chao gou ao rong leng zi"><td class="c-no">063</td><td class="c-title"><a href="lesson063.html">晁勾敖融　冷訾</a></td><td class="c-sec">卷三 单姓（五）</td><td class="c-sur" data-s="晁、勾、敖、融、冷、訾">晁、勾、敖、融、冷、訾</td></tr>
+<tr data-no="64" data-kind="single" data-sec="卷三 单姓（五）" data-title="辛阚那简　饶空" data-py="xin kan na jian rao kong"><td class="c-no">064</td><td class="c-title"><a href="lesson064.html">辛阚那简　饶空</a></td><td class="c-sec">卷三 单姓（五）</td><td class="c-sur" data-s="辛、阚、那、简、饶、空">辛、阚、那、简、饶、空</td></tr>
+<tr data-no="65" data-kind="single" data-sec="卷三 单姓（六）" data-title="曾毋沙乜　养鞠" data-py="zeng wu sha nie yang ju"><td class="c-no">065</td><td class="c-title"><a href="lesson065.html">曾毋沙乜　养鞠</a></td><td class="c-sec">卷三 单姓（六）</td><td class="c-sur" data-s="曾、毋、沙、乜、养、鞠">曾、毋、沙、乜、养、鞠</td></tr>
+<tr data-no="66" data-kind="single" data-sec="卷三 单姓（六）" data-title="须丰巢关　蒯相" data-py="xu feng chao guan kuai xiang"><td class="c-no">066</td><td class="c-title"><a href="lesson066.html">须丰巢关　蒯相</a></td><td class="c-sec">卷三 单姓（六）</td><td class="c-sur" data-s="须、丰、巢、关、蒯、相">须、丰、巢、关、蒯、相</td></tr>
+<tr data-no="67" data-kind="single" data-sec="卷三 单姓（七）" data-title="查后荆红　游竺" data-py="zha hou jing hong you zhu"><td class="c-no">067</td><td class="c-title"><a href="lesson067.html">查后荆红　游竺</a></td><td class="c-sec">卷三 单姓（七）</td><td class="c-sur" data-s="查、后、荆、红、游、竺">查、后、荆、红、游、竺</td></tr>
+<tr data-no="68" data-kind="single" data-sec="卷三 单姓（七）" data-title="权逯盖益　桓公" data-py="quan lu ge yi huan gong"><td class="c-no">068</td><td class="c-title"><a href="lesson068.html">权逯盖益　桓公</a></td><td class="c-sec">卷三 单姓（七）</td><td class="c-sur" data-s="权、逯、盖、益、桓、公">权、逯、盖、益、桓、公</td></tr>
+<tr data-no="69" data-kind="comp" data-sec="卷四 复姓（一）" data-title="万俟司马　上官欧阳　夏侯诸葛" data-py="moqi sima shangguan ouyang xiahou zhuge"><td class="c-no">069</td><td class="c-title"><a href="lesson069.html">万俟司马　上官欧阳　夏侯诸葛</a></td><td class="c-sec">卷四 复姓（一）</td><td class="c-sur" data-s="万俟、司马、上官、欧阳、夏侯、诸葛">万俟、司马、上官、欧阳、夏侯、诸葛</td></tr>
+<tr data-no="70" data-kind="comp" data-sec="卷四 复姓（一）" data-title="闻人东方　赫连皇甫　尉迟公羊" data-py="wenren dongfang helian huangfu yuchi gongyang"><td class="c-no">070</td><td class="c-title"><a href="lesson070.html">闻人东方　赫连皇甫　尉迟公羊</a></td><td class="c-sec">卷四 复姓（一）</td><td class="c-sur" data-s="闻人、东方、赫连、皇甫、尉迟、公羊">闻人、东方、赫连、皇甫、尉迟、公羊</td></tr>
+<tr data-no="71" data-kind="comp" data-sec="卷四 复姓（二）" data-title="澹台公冶　宗政濮阳　淳于单于" data-py="tantai gongye zongzheng puyang chunyu chanyu"><td class="c-no">071</td><td class="c-title"><a href="lesson071.html">澹台公冶　宗政濮阳　淳于单于</a></td><td class="c-sec">卷四 复姓（二）</td><td class="c-sur" data-s="澹台、公冶、宗政、濮阳、淳于、单于">澹台、公冶、宗政、濮阳、淳于、单于</td></tr>
+<tr data-no="72" data-kind="comp" data-sec="卷四 复姓（二）" data-title="太叔申屠　公孙仲孙　轩辕令狐" data-py="taishu shentu gongsun zhongsun xuanyuan linghu"><td class="c-no">072</td><td class="c-title"><a href="lesson072.html">太叔申屠　公孙仲孙　轩辕令狐</a></td><td class="c-sec">卷四 复姓（二）</td><td class="c-sur" data-s="太叔、申屠、公孙、仲孙、轩辕、令狐">太叔、申屠、公孙、仲孙、轩辕、令狐</td></tr>
+<tr data-no="73" data-kind="comp" data-sec="卷四 复姓（三）" data-title="钟离宇文　长孙慕容　鲜于闾丘" data-py="zhongli yuwen zhangsun murong xianyu luqiu"><td class="c-no">073</td><td class="c-title"><a href="lesson073.html">钟离宇文　长孙慕容　鲜于闾丘</a></td><td class="c-sec">卷四 复姓（三）</td><td class="c-sur" data-s="钟离、宇文、长孙、慕容、鲜于、闾丘">钟离、宇文、长孙、慕容、鲜于、闾丘</td></tr>
+<tr data-no="74" data-kind="comp" data-sec="卷四 复姓（三）" data-title="司徒司空　丌官司寇　仉督" data-py="situ sikong qiguan sikou zhang du"><td class="c-no">074</td><td class="c-title"><a href="lesson074.html">司徒司空　丌官司寇　仉督</a></td><td class="c-sec">卷四 复姓（三）</td><td class="c-sur" data-s="司徒、司空、丌官、司寇、仉、督">司徒、司空、丌官、司寇、仉、督</td></tr>
+<tr data-no="75" data-kind="comp" data-sec="卷四 复姓（四）" data-title="子车颛孙　端木巫马　公西漆雕" data-py="ziju zhuansun duanmu wuma gongxi qidiao"><td class="c-no">075</td><td class="c-title"><a href="lesson075.html">子车颛孙　端木巫马　公西漆雕</a></td><td class="c-sec">卷四 复姓（四）</td><td class="c-sur" data-s="子车、颛孙、端木、巫马、公西、漆雕">子车、颛孙、端木、巫马、公西、漆雕</td></tr>
+<tr data-no="76" data-kind="comp" data-sec="卷四 复姓（四）" data-title="乐正壤驷　公良拓跋　夹谷宰父" data-py="yuezheng rangsi gongliang tuoba jiagu zaifu"><td class="c-no">076</td><td class="c-title"><a href="lesson076.html">乐正壤驷　公良拓跋　夹谷宰父</a></td><td class="c-sec">卷四 复姓（四）</td><td class="c-sur" data-s="乐正、壤驷、公良、拓跋、夹谷、宰父">乐正、壤驷、公良、拓跋、夹谷、宰父</td></tr>
+<tr data-no="77" data-kind="comp" data-sec="卷四 复姓（五）" data-title="谷梁晋楚　闫法汝" data-py="guliang jin chu yan fa ru"><td class="c-no">077</td><td class="c-title"><a href="lesson077.html">谷梁晋楚　闫法汝</a></td><td class="c-sec">卷四 复姓（五）</td><td class="c-sur" data-s="谷梁、晋、楚、闫、法、汝">谷梁、晋、楚、闫、法、汝</td></tr>
+<tr data-no="78" data-kind="comp" data-sec="卷四 复姓（五）" data-title="鄢涂钦段干　百里东郭" data-py="yan tu qin duangan baili dongguo"><td class="c-no">078</td><td class="c-title"><a href="lesson078.html">鄢涂钦段干　百里东郭</a></td><td class="c-sec">卷四 复姓（五）</td><td class="c-sur" data-s="鄢、涂、钦、段干、百里、东郭">鄢、涂、钦、段干、百里、东郭</td></tr>
+<tr data-no="79" data-kind="comp" data-sec="卷四 复姓（六）" data-title="南门呼延　归海羊舌　微生" data-py="nanmen huyan gui hai yangshe weisheng"><td class="c-no">079</td><td class="c-title"><a href="lesson079.html">南门呼延　归海羊舌　微生</a></td><td class="c-sec">卷四 复姓（六）</td><td class="c-sur" data-s="南门、呼延、归、海、羊舌、微生">南门、呼延、归、海、羊舌、微生</td></tr>
+<tr data-no="80" data-kind="single" data-sec="卷四 复姓（六）" data-title="岳帅缑亢　况后" data-py="yue shuai gou kang kuang hou"><td class="c-no">080</td><td class="c-title"><a href="lesson080.html">岳帅缑亢　况后</a></td><td class="c-sec">卷四 复姓（六）</td><td class="c-sur" data-s="岳、帅、缑、亢、况、后">岳、帅、缑、亢、况、后</td></tr>
+<tr data-no="81" data-kind="comp" data-sec="卷四 复姓（七）" data-title="有琴梁丘　左丘东门　西门" data-py="you qin liangqiu zuoqiu dongmen ximen"><td class="c-no">081</td><td class="c-title"><a href="lesson081.html">有琴梁丘　左丘东门　西门</a></td><td class="c-sec">卷四 复姓（七）</td><td class="c-sur" data-s="有、琴、梁丘、左丘、东门、西门">有、琴、梁丘、左丘、东门、西门</td></tr>
+<tr data-no="82" data-kind="single" data-sec="卷四 复姓（七）" data-title="商牟佘佴　伯赏" data-py="shang mou she nai bo shang"><td class="c-no">082</td><td class="c-title"><a href="lesson082.html">商牟佘佴　伯赏</a></td><td class="c-sec">卷四 复姓（七）</td><td class="c-sur" data-s="商、牟、佘、佴、伯、赏">商、牟、佘、佴、伯、赏</td></tr>
+<tr data-no="83" data-kind="comp" data-sec="卷四 复姓（八）" data-title="南宫墨哈　谯笪年" data-py="nangong mo ha qiao da nian"><td class="c-no">083</td><td class="c-title"><a href="lesson083.html">南宫墨哈　谯笪年</a></td><td class="c-sec">卷四 复姓（八）</td><td class="c-sur" data-s="南宫、墨、哈、谯、笪、年">南宫、墨、哈、谯、笪、年</td></tr>
+<tr data-no="84" data-kind="comp" data-sec="卷四 复姓（八）" data-title="爱阳佟第五　言福" data-py="ai yang tong diwu yan fu"><td class="c-no">084</td><td class="c-title"><a href="lesson084.html">爱阳佟第五　言福</a></td><td class="c-sec">卷四 复姓（八）</td><td class="c-sur" data-s="爱、阳、佟、第五、言、福">爱、阳、佟、第五、言、福</td></tr></tbody>
 </table>
+<p id="empty" class="empty">没有对上的课。可只打一个字，或换课号（12 ／ 第12课），也可点上面的卷与单姓／复姓筛选。</p>
 <footer><span>润泽说 道可道之百家姓 · 蒙学</span><span><a href="index.html" style="color:#9b2d20">卷首</a> <a href="suomu.html" style="color:#9b2d20">姓目</a></span></footer>
-</div></body></html>
+</div>
+<script>
+(function(){
+  var q=document.getElementById('q'), cnt=document.getElementById('cnt'),
+      clear=document.getElementById('qclear'), empty=document.getElementById('empty'),
+      tb=document.getElementById('mtb');
+  var rows=[].slice.call(tb.querySelectorAll('tr'));
+  rows.forEach(function(tr){ tr._sur=tr.querySelector('.c-sur'); tr._txt=tr._sur.getAttribute('data-s'); });
+  var kind='', sec='';
+  function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim(); }
+  function esc(s){ var m={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}; return s.replace(/[&<>"']/g,function(c){return m[c];}); }
+  function hl(cell, text, toks){
+    if(!toks.length){ cell.innerHTML=esc(text); return; }
+    var k=[];
+    toks.forEach(function(t){ k.push(t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')); });
+    var re=new RegExp('('+k.join('|')+')','ig');
+    cell.innerHTML=esc(text).replace(re,'<mark>$1</mark>');
+  }
+  function apply(){
+    var raw=q.value.trim(), v=norm(raw);
+    var num=null, m=raw.match(/(\d{1,3})/);
+    if(m) num=parseInt(m[1],10);
+    var toks=v?v.split(' ').filter(Boolean):[];
+    var hit=0;
+    rows.forEach(function(tr){
+      var no=parseInt(tr.getAttribute('data-no'),10);
+      var ok=(!kind||tr.getAttribute('data-kind')===kind)&&(!sec||tr.getAttribute('data-sec').indexOf(sec)===0);
+      if(ok&&toks.length){
+        var hay=[tr.getAttribute('data-py'),norm(tr.getAttribute('data-title')),
+                 norm(tr.getAttribute('data-sec')),norm(tr._txt)].join(' ');
+        ok=toks.every(function(t){
+          var digits=t.replace(/[^0-9]/g,'');
+          if(/^第?\d+课?$/.test(t)) return digits?no===parseInt(digits,10):true;
+          return hay.indexOf(t)>=0;
+        });
+      }
+      tr.style.display=ok?'':'none';
+      if(ok) hit++;
+      hl(tr._sur, tr._txt, ok?toks.filter(function(t){return /[^\d第课]/.test(t);}):[]);
+    });
+    cnt.textContent='命中 '+hit+' 课';
+    empty.style.display=hit?'none':'block';
+  }
+  q.addEventListener('input',apply);
+  clear.addEventListener('click',function(){
+    q.value=''; kind=''; sec='';
+    [].forEach.call(document.querySelectorAll('.qchip'),function(b){ b.classList.remove('on'); });
+    var all=document.querySelector('.qchip[data-kind=""]'); if(all) all.classList.add('on');
+    apply(); q.focus();
+  });
+  [].forEach.call(document.querySelectorAll('.qchip'),function(b){
+    b.addEventListener('click',function(){
+      if(b.dataset.sec){
+        var s=b.dataset.sec; sec=(sec===s)?'':s;
+        [].forEach.call(document.querySelectorAll('.qchip[data-sec]'),function(x){ x.classList.toggle('on', x.dataset.sec===sec); });
+      } else if(b.dataset.kind!==undefined){
+        var k2=b.dataset.kind; kind=(kind===k2)?'':k2;
+        [].forEach.call(document.querySelectorAll('.qchip[data-kind]'),function(x){ x.classList.toggle('on', x.dataset.kind===kind); });
+      }
+      apply();
+    });
+  });
+  q.addEventListener('keydown',function(e){
+    if(e.key!=='Enter') return;
+    var vis=rows.filter(function(tr){return tr.style.display!=='none';});
+    if(vis.length===1){ location.href=vis[0].querySelector('.c-title a').getAttribute('href'); }
+  });
+  apply();
+})();
+</script>
+</body></html>

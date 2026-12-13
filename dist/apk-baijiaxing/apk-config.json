@@ -3,8 +3,8 @@
   "out": "daokedao-baijiaxing",
   "package": "com.runze.daokedaobaijiaxing",
   "app_name": "道可道之百家姓",
-  "version_code": 1200,
-  "version_name": "1.2.0",
+  "version_code": 1220,
+  "version_name": "1.2.2",
   "docs": "docs",
   "entry": "index.html",
   "copy_files": [
