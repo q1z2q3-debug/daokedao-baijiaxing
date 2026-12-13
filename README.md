@@ -3,9 +3,9 @@
 蒙学读本。四卷八十四课，一课六姓，共五百零四姓（单姓四百四十四、复姓六十）。
 
 - 在线阅读：https://q1z2q3-debug.github.io/daokedao-baijiaxing/
-- 目录：https://q1z2q3-debug.github.io/daokedao-baijiaxing/mulu.html
+- 目录（可查姓／课号／拼音）：https://q1z2q3-debug.github.io/daokedao-baijiaxing/mulu.html
 - 姓目：https://q1z2q3-debug.github.io/daokedao-baijiaxing/suomu.html
-- 安卓离线包：https://q1z2q3-debug.github.io/daokedao-baijiaxing/dl/daokedao-baijiaxing-v1.2.0.apk
+- 安卓离线包：https://q1z2q3-debug.github.io/daokedao-baijiaxing/dl/daokedao-baijiaxing-v1.2.2.apk
 
 ## 体例
 
